@@ -554,10 +554,13 @@
     .outdoor-mock::after { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 75%, rgba(7,12,16,.22)); content: ""; pointer-events: none; }
     .outdoor-caption { display: flex; align-items: start; justify-content: space-between; gap: 14px; margin-top: 12px; color: var(--muted); font-size: 9px; }
     .outdoor-caption strong { color: var(--blue); font-size: 8px; letter-spacing: .1em; text-transform: uppercase; }
-    .phone-row { display: flex; justify-content: center; gap: 12px; padding: 21px 15px 4px; }
+    .phone-row { display: flex; align-items: flex-start; justify-content: center; gap: 12px; padding: 21px 15px 4px; }
+    .phone-row > div { min-width: 0; flex: 0 1 180px; }
     .phone {
       position: relative;
-      width: min(43%, 170px);
+      display: flex;
+      width: 100%;
+      aspect-ratio: 9 / 16;
       padding: 8px;
       border: 1px solid rgba(224,238,245,.38);
       border-radius: 22px;
@@ -565,7 +568,7 @@
       box-shadow: 0 13px 30px rgba(0,0,0,.28);
     }
     .phone::before { position: absolute; top: 6px; left: 50%; width: 35px; height: 5px; transform: translateX(-50%); border-radius: 5px; background: #313d46; content: ""; }
-    .phone-screen { position: relative; display: flex; min-height: 245px; flex-direction: column; justify-content: space-between; overflow: hidden; padding: 22px 10px 13px; border-radius: 15px; background: radial-gradient(circle at 65% 35%, rgba(112,213,255,.34), transparent 34%), linear-gradient(160deg, #293945, #10171e); }
+    .phone-screen { position: relative; display: flex; min-height: 0; flex: 1; flex-direction: column; justify-content: space-between; overflow: hidden; padding: 22px 10px 13px; border-radius: 15px; background: radial-gradient(circle at 65% 35%, rgba(112,213,255,.34), transparent 34%), linear-gradient(160deg, #293945, #10171e); }
     .phone-screen.creator { background: radial-gradient(circle at 51% 38%, rgba(238,183,119,.3), transparent 35%), linear-gradient(150deg, #4a4640, #151d24); }
     .phone-tag { color: #dfeaf0; font-size: 7px; font-weight: 800; letter-spacing: .1em; text-align: center; text-transform: uppercase; }
     .phone-art {
@@ -874,8 +877,7 @@
       .magazine-layout { grid-template-columns: 1fr; }
       .magazine-image { width: min(57%, 205px); max-height: 300px; margin-bottom: 6px; }
       .sticker-demo { min-height: 155px; }
-      .phone { width: 44%; }
-      .phone-screen { min-height: 218px; padding-inline: 7px; }
+      .phone-screen { padding-inline: 7px; }
       .phone-headline { font-size: 18px; }
       .phone-art { min-height: 105px; }
       .bag-illustration { grid-template-columns: .8fr 1.2fr; padding: 11px; }
