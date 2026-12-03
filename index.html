@@ -733,6 +733,14 @@
     .form-demo-note { margin: 11px 0 0; color: #91a2ae; font-size: 8px; text-align: center; }
     .form-success { margin-top: 13px; padding: 12px; border: 1px solid rgba(201,239,156,.4); background: rgba(201,239,156,.09); color: #def5c5; font-size: 10px; }
     .form-success[hidden] { display: none; }
+    .coupon-reveal { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 11px; padding: 12px; border: 1px dashed rgba(112,213,255,.55); background: rgba(112,213,255,.07); }
+    .coupon-reveal[hidden] { display: none; }
+    .coupon-reveal-copy { min-width: 0; }
+    .coupon-reveal-label { display: block; color: var(--muted); font-size: 8px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .coupon-reveal code { display: block; margin-top: 4px; color: var(--blue); font: 700 20px/1 var(--heading); letter-spacing: .08em; }
+    .coupon-copy { min-height: 38px; padding: 9px 11px; border: 1px solid rgba(112,213,255,.45); background: transparent; color: var(--blue-pale); cursor: pointer; font-size: 8px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .coupon-copy:hover { background: rgba(112,213,255,.12); }
+    .coupon-copy-status { min-height: 15px; margin: 8px 0 0; color: var(--muted); font-size: 8px; }
     .site-footer { padding: 28px 0 32px; border-top: 1px solid rgba(226,238,246,.1); background: #0d141a; }
     .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 22px; }
     .footer-brand { color: var(--ink); font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
@@ -1401,7 +1409,15 @@
           <p class="unsubscribe-note">You can withdraw consent at any time using the unsubscribe link in an email or by replying STOP to an SMS. Message and data rates may apply. Sender identification and an unsubscribe option would appear in every message.</p>
           <button class="button button-primary" type="submit"><span data-i18n="cta">Try it after your next workout!</span><span class="arrow" aria-hidden="true">↗</span></button>
           <p class="form-demo-note">Display-only demo. Nothing is stored or sent.</p>
-          <p class="form-success" id="form-success" role="status" hidden>Thanks for stopping by. Your $2 offer is ready in this campaign mock-up—no information was sent.</p>
+          <p class="form-success" id="form-success" role="status" hidden>Thanks, <span id="coupon-name"></span>. Your demo $2 coupon is ready below. It is not redeemable at retailers.</p>
+          <div class="coupon-reveal" id="coupon-reveal" hidden>
+            <div class="coupon-reveal-copy">
+              <span class="coupon-reveal-label">Demo coupon / not redeemable</span>
+              <code id="coupon-code">MISSINGSTEP2</code>
+            </div>
+            <button class="coupon-copy" id="coupon-copy" type="button">Copy code</button>
+          </div>
+          <p class="coupon-copy-status" id="coupon-copy-status" aria-live="polite"></p>
         </form>
       </div>
     </section>
@@ -1479,10 +1495,26 @@
 
       const form = document.getElementById("coupon-form");
       const successMessage = document.getElementById("form-success");
+      const couponName = document.getElementById("coupon-name");
+      const couponReveal = document.getElementById("coupon-reveal");
+      const couponCode = document.getElementById("coupon-code");
+      const couponCopy = document.getElementById("coupon-copy");
+      const couponCopyStatus = document.getElementById("coupon-copy-status");
       form.addEventListener("submit", (event) => {
         event.preventDefault();
+        couponName.textContent = form.elements.name.value.trim();
         successMessage.hidden = false;
-        form.reset();
+        couponReveal.hidden = false;
+        couponCopyStatus.textContent = "";
+      });
+
+      couponCopy.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(couponCode.textContent);
+          couponCopyStatus.textContent = "Demo code copied.";
+        } catch {
+          couponCopyStatus.textContent = "Copy is unavailable here. Select the code above and copy it manually.";
+        }
       });
 
       const revealElements = document.querySelectorAll(".reveal");
